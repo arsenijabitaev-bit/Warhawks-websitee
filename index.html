@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarHawks Squadron | Top Gun Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0f2b 0%, #1a2a4a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .hud-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.1;
+        }
+        header {
+            background: rgba(10, 15, 43, 0.95);
+            border-bottom: 2px solid #00f0ff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        .logo-text {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #00f0ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: #00f0ff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+        }
+        nav a:hover {
+            color: #00f0ff;
+            border: 1px solid #00f0ff;
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(10, 15, 43, 0.8), rgba(10, 15, 43, 0.9));
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00f0ff, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero .motto {
+            font-size: 1.5rem;
+            color: #00f0ff;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #00f0ff;
+            margin-bottom: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .about-content, .join-steps, .gallery {
+            display: grid;
+            gap: 2rem;
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 10px;
+            text-align: center;
+        }
+        .step-number {
+            background: linear-gradient(45deg, #00f0ff, #ff0080);
+            color: #0a0f2b;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+        .gallery {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .gallery-item {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .tiktok-section {
+            text-align: center;
+            background: rgba(0, 240, 255, 0.05);
+            padding: 3rem;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        .tiktok-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #00f0ff, #ff0080);
+            color: #0a0f2b;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+        footer {
+            background: rgba(10, 15, 43, 0.95);
+            border-top: 2px solid #00f0ff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .about-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hud-overlay"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div>
+                    <div class="logo-text">WARHAWKS</div>
+                    <div class="logo-subtitle">Virtual Squadron</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">О Нас</a></li>
+                    <li><a href="#join">Вступить</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#tiktok">TikTok</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>WARHAWKS</h1>
+            <div class="motto">HUNT AS ONE</div>
+            <p>Виртуальная пилотажная группа | PTFS | Saab Gripen</p>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">О Нас</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>WarHawks — это элитная виртуальная пилотажная группа, базирующаяся в Al Najaf. Мы объединяем лучших пилотов PTFS, чтобы демонстрировать высочайший уровень мастерства, дисциплины и командной работы.</p>
+                <p>Наша философия проста: точность, агрессия, единство. Каждый полет — это симфония скоординированных движений, где нет места ошибкам.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="section">
+        <h2 class="section-title">Как Вступить</h2>
+        <div class="join-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Найди Нас</h3>
+                <p>Перейди в наш Telegram-чат и представься</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Пройди Отбор</h3>
+                <p>Покажи свои навыки в пробном полете</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Стань Ястребом</h3>
+                <p>Пройти подготовку и получи позывной "Hawk"</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Летай в Строю</h3>
+                <p>Участвуй в тренировках и выступлениях</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <h2 class="section-title">Галерея War Hawks</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <!-- Добавьте ваши фото позже -->
+                <div style="background: #1a2a4a; height:100%; display:flex; align-items:center; justify-content:center; color:#00f0ff">
+                    Ваше фото 1
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div style="background: #1a2a4a; height:100%; display:flex; align-items:center; justify-content:center; color:#00f0ff">
+                    Ваше фото 2
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div style="background: #1a2a4a; height:100%; display:flex; align-items:center; justify-content:center; color:#00f0ff">
+                    Ваше фото 3
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tiktok" class="section">
+        <h2 class="section-title">Наш TikTok</h2>
+        <div class="tiktok-section">
+            <p>Следите за нашими полетами и эксклюзивными видео в TikTok!</p>
+            <a href="https://tiktok.com/@your_warhawks" class="tiktok-link" target="_blank">Подписаться в TikTok</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 WarHawks Virtual Squadron. Все права защищены.</p>
+            <p>Hunt As One | PTFS | Al Najaf Base</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
